@@ -3,24 +3,19 @@
 
 
 
-/* Heart-portal introduction: the real page is revealed through the broken heart. */
+/* Heart-portal introduction: one whole, soft, rounded heart reveals the site. */
 body.intro-active{overflow:hidden}
 .intro-screen{position:fixed;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:transparent;color:#fff;opacity:1;visibility:visible;transition:opacity 1.15s ease,visibility 1.15s ease;}
 .portal-shade{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
 .portal-hole{transform-box:fill-box;transform-origin:center;transform:scale(.001);transition:transform 3.15s cubic-bezier(.72,0,.18,1);}
 .intro-screen.heart-portal-open .portal-hole{transform:scale(2.7);}
 .intro-content{text-align:center;padding:25px;position:relative;z-index:1;display:flex;align-items:center;flex-direction:column;transition:opacity 1s ease,transform 1s ease;}
-.intro-credit{margin:0;color:#f8edf6;font-size:clamp(25px,4.5vw,42px);font-weight:400;letter-spacing:2px;opacity:0;transform:translateY(20px);animation:intro-text .9s ease .5s forwards;}
-.intro-name{font-family:"Playfair Display",serif;font-size:clamp(42px,7vw,70px);line-height:1.1;color:#fff;margin:8px 0 0;opacity:0;transform:translateY(20px);animation:intro-text .9s ease 3s forwards;text-shadow:0 0 32px #f3a6d355;}
-.intro-heart{position:relative;display:grid;place-items:center;width:clamp(116px,17vw,166px);height:clamp(108px,16vw,154px);margin:19px 0 9px;opacity:0;transform:scale(.1);filter:drop-shadow(0 0 20px #ff438c88);animation:heart-pop 1.05s cubic-bezier(.2,1.65,.45,1) 1.55s forwards;}
+.intro-credit{margin:0;color:#fff0f7;font-size:clamp(25px,4.5vw,42px);font-weight:400;letter-spacing:2px;opacity:0;transform:translateY(20px);animation:intro-text .9s ease .5s forwards;text-shadow:0 2px 22px #ff75b766;}
+.intro-name{font-family:"Playfair Display",serif;font-size:clamp(42px,7vw,70px);line-height:1.1;color:#fff;margin:8px 0 0;opacity:0;transform:translateY(20px);animation:intro-text .9s ease 3s forwards;text-shadow:0 0 32px #f3a6d388;}
+.intro-heart{position:relative;display:grid;place-items:center;width:clamp(150px,21vw,190px);height:clamp(140px,19vw,176px);margin:19px 0 9px;opacity:0;transform:scale(.1);filter:drop-shadow(0 0 25px #ff438c99);animation:heart-pop 1.05s cubic-bezier(.2,1.65,.45,1) 1.55s forwards;}
 .heart-shape{display:block;width:100%;height:100%;overflow:visible;}
-.heart-half{fill:#ff4b91;stroke:#ffb5d0;stroke-width:1.4;}
-.heart-half-left{clip-path:inset(0 50% 0 0);}
-.heart-half-right{clip-path:inset(0 0 0 50%);}
-.heart-crack{position:absolute;z-index:2;left:50%;top:17%;width:5px;height:67%;opacity:0;background:#fff;clip-path:polygon(40% 0,100% 0,54% 42%,100% 42%,0 100%,37% 53%,0 53%);filter:drop-shadow(0 0 5px #fff);transform:translateX(-50%) rotate(8deg);}
-.intro-screen.cracking .heart-crack{opacity:1;animation:crack-flash .55s ease forwards;}
-.intro-screen.cracking .heart-half-left{animation:heart-left-split .85s cubic-bezier(.2,.8,.3,1) forwards;}
-.intro-screen.cracking .heart-half-right{animation:heart-right-split .85s cubic-bezier(.2,.8,.3,1) forwards;}
+.heart-body{fill:url(#heartPink);stroke:#ffc1dc;stroke-width:1.2;stroke-linejoin:round;}
+.heart-glow{fill:#fff;opacity:.27;filter:blur(2px);}
 .intro-tagline{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:#c7b5c9;margin:20px 0 0;opacity:0;animation:intro-text .8s ease 3.8s forwards;}
 .intro-final-line{font-size:9px;letter-spacing:3px;color:#a98ba9;margin:22px 0 0;opacity:0;animation:intro-text .8s ease 4.7s forwards;}
 .intro-screen.heart-portal-open .intro-content{opacity:0;transform:scale(1.08);}
@@ -30,14 +25,11 @@ body.intro-active{overflow:hidden}
 .intro-skip{position:absolute;right:22px;bottom:20px;border:1px solid #ffffff30;background:#ffffff0d;color:#cbbdca;border-radius:22px;padding:9px 15px;font-size:11px;z-index:3;}
 @keyframes intro-text{to{opacity:1;transform:translateY(0)}}
 @keyframes heart-pop{0%{opacity:0;transform:scale(.1)}62%{opacity:1;transform:scale(1.18)}82%{transform:scale(.95)}100%{opacity:1;transform:scale(1)}}
-@keyframes crack-flash{0%{opacity:0;transform:translateX(-50%) scaleY(.1)}35%{opacity:1}100%{opacity:.95;transform:translateX(-50%) scaleY(1)}}
-@keyframes heart-left-split{to{transform:translate(-13px,-4px) rotate(-13deg)}}
-@keyframes heart-right-split{to{transform:translate(13px,-4px) rotate(13deg)}}
 .intro-screen.intro-exit .portal-shade{opacity:0;transition:opacity .45s ease;}
-.fireworks-message{position:fixed;z-index:14;left:0;right:0;top:24%;text-align:center;pointer-events:none;opacity:0;transform:translateY(18px) scale(.9);text-shadow:0 0 22px #b38bff88;transition:opacity .65s ease,transform .65s ease;}
-.fireworks-message.show{opacity:1;transform:translateY(0) scale(1);}
-.fireworks-message span{display:block;color:#fff;font-size:clamp(16px,3vw,27px);letter-spacing:6px;font-weight:600;margin-bottom:12px;}
-.fireworks-message strong{display:block;color:#ffe3f5;font-family:"Playfair Display",serif;font-size:clamp(35px,8vw,82px);letter-spacing:2px;text-shadow:0 0 12px #ff8fc9,0 0 35px #ad8cff;}
+.fireworks-message{position:fixed;z-index:14;left:50%;top:22%;width:min(90vw,650px);padding:22px 26px 25px;border:1px solid #f7d8f0;border-radius:28px;background:linear-gradient(135deg,#49335fef,#79517deF);box-shadow:0 18px 60px #4d285b55;text-align:center;pointer-events:none;opacity:0;transform:translate(-50%,18px) scale(.9);transition:opacity .55s ease,transform .55s ease;}
+.fireworks-message.show{opacity:1;transform:translate(-50%,0) scale(1);}
+.fireworks-message span{display:block;color:#ffe4f2;font-size:clamp(16px,3vw,27px);letter-spacing:5px;font-weight:700;margin-bottom:12px;text-shadow:0 2px 12px #ff9acb66;}
+.fireworks-message strong{display:block;color:#fff;font-family:"Playfair Display",serif;font-size:clamp(35px,8vw,82px);letter-spacing:2px;text-shadow:0 0 12px #ff8fc9,0 0 35px #ad8cff;}
 #fireworks{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;height:min(64vh,560px);pointer-events:none;z-index:12;opacity:0;transition:opacity .25s ease;}
 body.fireworks-active #fireworks{opacity:1;}
 #shareCard:disabled{opacity:.65;cursor:wait;}
