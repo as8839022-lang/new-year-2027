@@ -1,6 +1,6 @@
 // Intro sequence: the page is genuinely visible through a heart-shaped opening.
 const introScreen=document.getElementById("introScreen");
-let introTimer=null,crackTimer=null,portalTimer=null,newYearMessageTimer=null;
+let introTimer=null,portalTimer=null,newYearMessageTimer=null;
 let introDone=false;
 function showNewYearMessage(){
   const message=document.getElementById("fireworksMessage");
@@ -13,7 +13,6 @@ function finishIntro(){
   if(introDone||!introScreen)return;
   introDone=true;
   window.clearTimeout(introTimer);
-  window.clearTimeout(crackTimer);
   window.clearTimeout(portalTimer);
   introScreen.classList.add("intro-exit");
   document.body.classList.remove("intro-active");
@@ -28,7 +27,6 @@ if(introReducedMotion){
   introScreen?.classList.add("heart-portal-open");
   introTimer=window.setTimeout(finishIntro,100);
 }else{
-  crackTimer=window.setTimeout(()=>introScreen?.classList.add("cracking"),6350);
   portalTimer=window.setTimeout(()=>introScreen?.classList.add("heart-portal-open"),6900);
   introTimer=window.setTimeout(finishIntro,10200);
 }
