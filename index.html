@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7eaff">
+  <meta name="description" content="A little pocket of magic to welcome 2027. Make a wish, create a greeting card and celebrate!">
+  <title>Wish Upon 2027 ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="intro-active">
+  <div class="intro-screen" id="introScreen" aria-label="Made with love by Anmol">
+    <svg class="portal-shade" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <mask id="portalRevealMask" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+          <rect width="100" height="100" fill="white"></rect>
+          <path class="portal-hole" fill="black" d="M50 70 C45 65 22 50 22 35 C22 21 40 16 50 29 C60 16 78 21 78 35 C78 50 55 65 50 70 Z"></path>
+        </mask>
+      </defs>
+      <rect width="100" height="100" fill="#030205" mask="url(#portalRevealMask)"></rect>
+    </svg>
+    <div class="intro-content">
+      <p class="intro-credit">Made with</p>
+      <div class="intro-heart" aria-hidden="true">
+        <svg class="heart-shape" viewBox="0 0 100 92">
+          <path class="heart-half heart-half-left" d="M50 88 C43 82 7 57 7 30 C7 12 20 3 34 3 C43 3 49 9 50 17 C51 9 57 3 66 3 C80 3 93 12 93 30 C93 57 57 82 50 88 Z"></path>
+          <path class="heart-half heart-half-right" d="M50 88 C43 82 7 57 7 30 C7 12 20 3 34 3 C43 3 49 9 50 17 C51 9 57 3 66 3 C80 3 93 12 93 30 C93 57 57 82 50 88 Z"></path>
+        </svg>
+        <i class="heart-crack"></i>
+      </div>
+      <h1 class="intro-name">by Anmol</h1>
+      <p class="intro-tagline">A little love went into every detail.</p>
+      <p class="intro-final-line">A NEW YEAR. A NEW BEGINNING. ✦</p>
+    </div>
+    <button class="intro-skip" id="skipIntro" type="button">Skip intro</button>
+  </div>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <div class="fireworks-message" id="fireworksMessage" aria-live="polite"><span>GOODBYE 2026</span><strong>WELCOME 2027</strong></div>
+  <div id="siteShell" class="site-shell">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-star">✦</span> wish upon <b>2027</b></a>
+    <nav><a href="#wish">Make a wish</a><a href="#card">Greeting card</a></nav>
+    <button class="music-toggle" id="musicToggle" aria-pressed="false"><span id="musicIcon">♫</span> <span id="musicLabel">Play music</span></button>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="eyebrow"><span class="twinkle">✧</span> A FRESH PAGE • A LITTLE MORE MAGIC <span class="twinkle">✧</span></div>
+      <h1>Make a wish.<br><em>Welcome 2027.</em></h1>
+      <p class="hero-copy">New beginnings, tiny miracles, big dreams and all the lovely moments still waiting to find you.</p>
+      <a class="primary-btn" href="#wish">✨ Find your 2027 wish <span>↗</span></a>
+      <div class="hero-decor decor-star">✦</div><div class="hero-decor decor-spark">✧</div>
+      <div class="countdown-card">
+        <div class="countdown-heading"><span class="live-dot"></span> COUNTING DOWN TO A NEW CHAPTER</div>
+        <div class="countdown" aria-live="polite">
+          <div><strong id="days">00</strong><span>days</span></div><b class="colon">:</b>
+          <div><strong id="hours">00</strong><span>hours</span></div><b class="colon">:</b>
+          <div><strong id="minutes">00</strong><span>minutes</span></div><b class="colon">:</b>
+          <div><strong id="seconds">00</strong><span>seconds</span></div>
+        </div>
+        <p id="countdownNote">Every second brings a new possibility ♡</p>
+      </div>
+    </section>
+
+    <section class="wish-section section" id="wish">
+      <div class="section-kicker">A LITTLE NOTE FROM THE UNIVERSE</div>
+      <h2>Your next chapter <em>starts here.</em></h2>
+      <p class="section-copy">Take a breath, tap the button, and see what lovely reminder is meant for you today.</p>
+      <div class="wish-box">
+        <div class="wish-orbit">✧</div>
+        <div class="wish-icon">💌</div>
+        <p class="wish-label">YOUR LITTLE 2027 REMINDER</p>
+        <h3 id="wishText">Something wonderful is finding its way to you.</h3>
+        <p id="wishSub">Keep your heart open to the possibilities.</p>
+        <button class="secondary-btn" id="wishButton">✨ Give me a wish</button>
+      </div>
+      <div class="tiny-note">A small reminder: your future is allowed to be beautiful.</div>
+    </section>
+
+    <section class="card-section section" id="card">
+      <div class="section-kicker">SEND A LITTLE SPARKLE</div>
+      <h2>A wish made <em>just for them.</em></h2>
+      <p class="section-copy">Create a sweet New Year greeting and send a little happiness to someone you love.</p>
+      <div class="maker">
+        <div class="maker-form">
+          <label for="recipient">WHO IS IT FOR?</label>
+          <input id="recipient" maxlength="32" placeholder="Their name..." value="Dear friend">
+          <label for="message">YOUR MESSAGE</label>
+          <textarea id="message" maxlength="180" rows="4">May 2027 bring you soft mornings, brave dreams, unexpected joy and a hundred reasons to smile. Happy New Year! ♡</textarea>
+          <label>CHOOSE A CARD STYLE</label>
+          <div class="themes" role="group" aria-label="Card style">
+            <button class="theme-choice active" data-theme="pink" aria-label="Pink card">🌸</button>
+            <button class="theme-choice" data-theme="lavender" aria-label="Lavender card">💜</button>
+            <button class="theme-choice" data-theme="midnight" aria-label="Midnight card">🌙</button>
+          </div>
+          <button class="primary-btn full" id="shareCard" type="button">Share my greeting <span>↗</span></button>
+          <button class="secondary-btn full copy-link-btn" id="copyGreeting" type="button">Copy greeting link</button>
+          <p class="share-hint" id="shareHint" aria-live="polite">Share your card or copy a link to send it.</p>
+        </div>
+        <div class="preview-wrap">
+          <div class="preview-label">YOUR CARD PREVIEW</div>
+          <article class="greeting-card pink" id="greetingCard">
+            <div class="card-sparkle">✧　✦　✧</div>
+            <div class="card-year">HAPPY NEW YEAR</div>
+            <div class="card-big">2027</div>
+            <div class="card-flourish">♡ ✦ ♡</div>
+            <h3 id="previewName">Dear friend,</h3>
+            <p id="previewMessage">May 2027 bring you soft mornings, brave dreams, unexpected joy and a hundred reasons to smile. Happy New Year! ♡</p>
+            <div class="card-sign">With love &amp; sparkle ✨</div>
+            <div class="card-watermark">Made with ♡ by Anmol</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="closing-stars">✦　✧　⋆　✧　✦</div>
+      <h2>Here's to the magic<br><em>we haven't met yet.</em></h2>
+      <p>May your 2027 be gentle, joyful and wonderfully yours.</p>
+      <button class="firework-btn" id="celebrateButton">🎆 Celebrate with fireworks</button>
+    </section>
+  </main>
+  <footer><span>Made with ♡ and a little stardust</span><span class="footer-mark">ANMOL • 2027</span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
